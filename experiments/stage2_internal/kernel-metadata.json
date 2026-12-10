@@ -1,0 +1,18 @@
+{
+  "id": "{owner}/nids-stage2-internal",
+  "title": "nids-stage2-internal",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dhoogla/nfunswnb15v2",
+    "dhoogla/nfcsecicids2018v2",
+    "{owner}/nids-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

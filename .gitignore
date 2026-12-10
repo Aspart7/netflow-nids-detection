@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables, credentials & secrets
+.env
+.env.*
+kaggle.json
+access_token
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Model artifacts
+*.joblib
+*.pkl
+models/
+
+# Logs
+logs/
+*.log
+
+# Large dataset files (allow small tracked CSVs in docs/ and experiments/)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.parquet
+data/**/*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw Kaggle kernel outputs (curated copies live next to them)
+experiments/*/output/
+
+# Office lock files
+~$*

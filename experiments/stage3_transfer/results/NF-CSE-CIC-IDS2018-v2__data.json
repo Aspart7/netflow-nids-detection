@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "stage": "stage3_transfer",
+    "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+    "code_build": {
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "source_sha256": "14b1c1b9811d",
+      "source": "kaggle-dataset",
+      "built_at": "2026-12-03T14:17:11+00:00"
+    },
+    "seed": 42,
+    "timestamp": "2026-12-03T14:24:38+00:00",
+    "env": {
+      "platform": "kaggle",
+      "python": "3.13.18",
+      "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "cpu_count": 4,
+      "ram_gb": 31.3,
+      "packages": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "pyarrow": "23.0.1",
+        "sklearn": "1.6.1",
+        "joblib": "1.6.0"
+      }
+    },
+    "config": {
+      "seed": 42,
+      "datasets": [
+        "NF-UNSW-NB15-v2",
+        "NF-CSE-CIC-IDS2018-v2"
+      ],
+      "models": [
+        "lr",
+        "rf"
+      ],
+      "target_fprs": [
+        0.05,
+        0.01
+      ],
+      "threshold_weighting": "volume",
+      "split_ratios": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "train_cap": 3000000,
+      "model_params": {
+        "lr": {},
+        "rf": {}
+      },
+      "variants": {
+        "base": [],
+        "ports": [
+          "L4_SRC_PORT",
+          "L4_DST_PORT"
+        ]
+      },
+      "curve_grid": 400,
+      "robustness_seeds": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "dataset": "NF-CSE-CIC-IDS2018-v2",
+  "feature_hash": "d070076af60d",
+  "dedup": {
+    "policy": "drop_exact_duplicates(features+Label+Attack), keep multiplicity",
+    "n_before": 17129715,
+    "n_dropped": 15303603,
+    "n_after": 1826112
+  },
+  "split_strategy": "group split by exact feature vector, stratified by family of the group's first row (D1, D2)",
+  "split": {
+    "train": {
+      "n": 1095697,
+      "attack_rate": 0.2592997881713649,
+      "family_counts": {
+        "Benign": 811583,
+        "DoS attacks-Hulk": 186920,
+        "DDOS attack-HOIC": 47028,
+        "DoS attacks-GoldenEye": 16211,
+        "Infilteration": 11933,
+        "DDoS attacks-LOIC-HTTP": 10075,
+        "SSH-Bruteforce": 8821,
+        "DDOS attack-LOIC-UDP": 1264,
+        "Brute Force -Web": 812,
+        "Brute Force -XSS": 441,
+        "Bot": 283,
+        "SQL Injection": 193,
+        "DoS attacks-Slowloris": 113,
+        "FTP-BruteForce": 11,
+        "DoS attacks-SlowHTTPTest": 9
+      },
+      "n_weighted": 10220957,
+      "attack_rate_weighted": 0.11753967852521051
+    },
+    "val": {
+      "n": 365184,
+      "attack_rate": 0.25917345776375744,
+      "family_counts": {
+        "Benign": 270538,
+        "DoS attacks-Hulk": 62307,
+        "DDOS attack-HOIC": 15679,
+        "DoS attacks-GoldenEye": 5403,
+        "Infilteration": 3936,
+        "DDoS attacks-LOIC-HTTP": 3358,
+        "SSH-Bruteforce": 2940,
+        "DDOS attack-LOIC-UDP": 421,
+        "Brute Force -Web": 250,
+        "Brute Force -XSS": 156,
+        "Bot": 95,
+        "SQL Injection": 56,
+        "DoS attacks-Slowloris": 38,
+        "FTP-BruteForce": 4,
+        "DoS attacks-SlowHTTPTest": 3
+      },
+      "n_weighted": 3258229,
+      "attack_rate_weighted": 0.12623145886922005
+    },
+    "test": {
+      "n": 365231,
+      "attack_rate": 0.2592140316676295,
+      "family_counts": {
+        "Benign": 270558,
+        "DoS attacks-Hulk": 62307,
+        "DDOS attack-HOIC": 15676,
+        "DoS attacks-GoldenEye": 5404,
+        "Infilteration": 3939,
+        "DDoS attacks-LOIC-HTTP": 3358,
+        "SSH-Bruteforce": 2940,
+        "DDOS attack-LOIC-UDP": 422,
+        "Brute Force -Web": 266,
+        "Brute Force -XSS": 154,
+        "Bot": 94,
+        "SQL Injection": 69,
+        "DoS attacks-Slowloris": 37,
+        "FTP-BruteForce": 4,
+        "DoS attacks-SlowHTTPTest": 3
+      },
+      "n_weighted": 3650529,
+      "attack_rate_weighted": 0.11378378311746051
+    }
+  },
+  "feature_vector_overlap_with_train": {
+    "val": 0.0,
+    "test": 0.0
+  },
+  "train_used": {
+    "n": 1095697,
+    "cap": 3000000,
+    "method": "stratified_by_family",
+    "seed": 42
+  },
+  "label_conflicting_vectors": {
+    "unique_rows": 25263,
+    "share_unique": 0.013834310272316266,
+    "volume": 7610570,
+    "share_volume": 0.44429052088724186
+  },
+  "extra_columns": {
+    "cols": [
+      "L4_DST_PORT",
+      "L4_SRC_PORT"
+    ],
+    "source": "value of the first row of each dedup group",
+    "volume_share_equal_to_representative": {
+      "L4_DST_PORT": {
+        "all": 0.9860335096059684,
+        "benign": 0.9855674383355235,
+        "attack": 0.9895041000379678
+      },
+      "L4_SRC_PORT": {
+        "all": 0.10789000284009395,
+        "benign": 0.09095481729356691,
+        "attack": 0.23399752469144933
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "stage": "stage3_transfer",
+    "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+    "code_build": {
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "source_sha256": "14b1c1b9811d",
+      "source": "kaggle-dataset",
+      "built_at": "2026-12-03T14:17:11+00:00"
+    },
+    "seed": 42,
+    "timestamp": "2026-12-03T14:23:06+00:00",
+    "env": {
+      "platform": "kaggle",
+      "python": "3.13.18",
+      "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "cpu_count": 4,
+      "ram_gb": 31.3,
+      "packages": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "pyarrow": "23.0.1",
+        "sklearn": "1.6.1",
+        "joblib": "1.6.0"
+      }
+    },
+    "config": {
+      "seed": 42,
+      "datasets": [
+        "NF-UNSW-NB15-v2",
+        "NF-CSE-CIC-IDS2018-v2"
+      ],
+      "models": [
+        "lr",
+        "rf"
+      ],
+      "target_fprs": [
+        0.05,
+        0.01
+      ],
+      "threshold_weighting": "volume",
+      "split_ratios": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "train_cap": 3000000,
+      "model_params": {
+        "lr": {},
+        "rf": {}
+      },
+      "variants": {
+        "base": [],
+        "ports": [
+          "L4_SRC_PORT",
+          "L4_DST_PORT"
+        ]
+      },
+      "curve_grid": 400,
+      "robustness_seeds": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "dataset": "NF-UNSW-NB15-v2",
+  "feature_hash": "d070076af60d",
+  "dedup": {
+    "policy": "drop_exact_duplicates(features+Label+Attack), keep multiplicity",
+    "n_before": 1986745,
+    "n_dropped": 1879767,
+    "n_after": 106978
+  },
+  "split_strategy": "group split by exact feature vector, stratified by family of the group's first row (D1, D2)",
+  "split": {
+    "train": {
+      "n": 64189,
+      "attack_rate": 0.3579585287198741,
+      "family_counts": {
+        "Benign": 41212,
+        "Exploits": 13609,
+        "Fuzzers": 4338,
+        "DoS": 2169,
+        "Generic": 1314,
+        "Reconnaissance": 579,
+        "Analysis": 420,
+        "Backdoor": 336,
+        "Shellcode": 174,
+        "Worms": 38
+      },
+      "n_weighted": 1257242,
+      "attack_rate_weighted": 0.03769202746965183
+    },
+    "val": {
+      "n": 21490,
+      "attack_rate": 0.3608189855746859,
+      "family_counts": {
+        "Benign": 13736,
+        "Exploits": 4540,
+        "Fuzzers": 1452,
+        "DoS": 743,
+        "Generic": 459,
+        "Reconnaissance": 213,
+        "Analysis": 151,
+        "Backdoor": 119,
+        "Shellcode": 63,
+        "Worms": 14
+      },
+      "n_weighted": 414293,
+      "attack_rate_weighted": 0.030500153273166575
+    },
+    "test": {
+      "n": 21299,
+      "attack_rate": 0.3549931921686464,
+      "family_counts": {
+        "Benign": 13738,
+        "Exploits": 4511,
+        "Fuzzers": 1452,
+        "DoS": 698,
+        "Generic": 433,
+        "Reconnaissance": 172,
+        "Analysis": 127,
+        "Backdoor": 94,
+        "Shellcode": 63,
+        "Worms": 11
+      },
+      "n_weighted": 315210,
+      "attack_rate_weighted": 0.047761809587259285
+    }
+  },
+  "feature_vector_overlap_with_train": {
+    "val": 0.0,
+    "test": 0.0
+  },
+  "train_used": {
+    "n": 64189,
+    "cap": 3000000,
+    "method": "stratified_by_family",
+    "seed": 42
+  },
+  "label_conflicting_vectors": {
+    "unique_rows": 79,
+    "share_unique": 0.000738469591878704,
+    "volume": 3188,
+    "share_volume": 0.0016046347165841615
+  },
+  "extra_columns": {
+    "cols": [
+      "L4_DST_PORT",
+      "L4_SRC_PORT"
+    ],
+    "source": "value of the first row of each dedup group",
+    "volume_share_equal_to_representative": {
+      "L4_DST_PORT": {
+        "all": 0.6245119529682974,
+        "benign": 0.6109738835131242,
+        "attack": 0.9692190892260153
+      },
+      "L4_SRC_PORT": {
+        "all": 0.05609476807541985,
+        "benign": 0.03722302954595625,
+        "attack": 0.5366081061282116
+      }
+    }
+  }
+}

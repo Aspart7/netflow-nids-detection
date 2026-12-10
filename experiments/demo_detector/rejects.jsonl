@@ -1,0 +1,10 @@
+{"ts": "2026-12-03T14:24:31.412+00:00", "record_id": "429", "errors": ["PROTOCOL: missing"]}
+{"ts": "2026-12-03T14:24:31.415+00:00", "record_id": "445", "errors": ["CLIENT_TCP_FLAGS: not numeric ('n/a')"]}
+{"ts": "2026-12-03T14:24:31.421+00:00", "record_id": "470", "errors": ["MAX_IP_PKT_LEN: negative (-1.0)"]}
+{"ts": "2026-12-03T14:24:31.539+00:00", "record_id": "1007", "errors": ["SRC_TO_DST_AVG_THROUGHPUT: missing"]}
+{"ts": "2026-12-03T14:24:31.801+00:00", "record_id": "2162", "errors": ["TCP_WIN_MAX_IN: not numeric ('n/a')"]}
+{"ts": "2026-12-03T14:24:31.811+00:00", "record_id": "2191", "errors": ["OUT_BYTES: negative (-1.0)"]}
+{"ts": "2026-12-03T14:24:32.280+00:00", "record_id": "3268", "errors": ["DURATION_OUT: missing"]}
+{"ts": "2026-12-03T14:24:32.384+00:00", "record_id": "3485", "errors": ["RETRANSMITTED_IN_BYTES: not numeric ('n/a')"]}
+{"ts": "2026-12-03T14:24:32.560+00:00", "record_id": "3863", "errors": ["NUM_PKTS_128_TO_256_BYTES: negative (-1.0)"]}
+{"ts": "2026-12-03T14:24:32.751+00:00", "record_id": "4289", "errors": ["DNS_TTL_ANSWER: missing"]}

@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "stage": "demo_detector",
+    "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+    "code_build": {
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "dirty": false,
+      "source": "local"
+    },
+    "seed": 42,
+    "timestamp": "2026-12-03T14:24:33+00:00",
+    "env": {
+      "platform": "local",
+      "python": "3.15.0",
+      "os": "Windows-10-10.0.19045-SP0",
+      "cpu_count": 8,
+      "ram_gb": 7.8,
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "sklearn": "1.9.1",
+        "joblib": "1.6.0"
+      }
+    },
+    "bundle": "NF-UNSW-NB15-v2__rf",
+    "replay": "NF-UNSW-NB15-v2__test_replay.parquet"
+  },
+  "bundle": {
+    "model_version": "NF-UNSW-NB15-v2-rf-fpr0.05vw-seed42",
+    "model_kind": "rf",
+    "threshold": 0.0046846972069731286,
+    "target_fpr": 0.05,
+    "schema_hash": "d070076af60d",
+    "info": {
+      "dataset_src": "NF-UNSW-NB15-v2",
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "train_n": 64189,
+      "threshold_weighting": "volume",
+      "val_recall": 1.0,
+      "val_fpr": 0.013499080060847938
+    }
+  },
+  "counters": {
+    "processed": 5000,
+    "valid": 4990,
+    "rejected": 10,
+    "alerts": 2176,
+    "nonfinite_values": 0
+  },
+  "injected_corrupt_records": 10,
+  "alert_agreement_with_offline_batch_scoring": 1.0,
+  "alerts_vs_hidden_labels": {
+    "n": 4990,
+    "attack_rate": 0.35150300601202406,
+    "confusion": {
+      "TN": 2814,
+      "FP": 422,
+      "FN": 0,
+      "TP": 1754
+    },
+    "precision": 0.8060661764705882,
+    "recall": 1.0,
+    "fpr": 0.13040791100123608,
+    "per_family_recall": {
+      "Exploits": {
+        "n": 1061,
+        "detected": 1061,
+        "recall": 1.0
+      },
+      "Fuzzers": {
+        "n": 320,
+        "detected": 320,
+        "recall": 1.0
+      },
+      "DoS": {
+        "n": 168,
+        "detected": 168,
+        "recall": 1.0
+      },
+      "Generic": {
+        "n": 103,
+        "detected": 103,
+        "recall": 1.0
+      },
+      "Analysis": {
+        "n": 29,
+        "detected": 29,
+        "recall": 1.0
+      },
+      "Reconnaissance": {
+        "n": 29,
+        "detected": 29,
+        "recall": 1.0
+      },
+      "Backdoor": {
+        "n": 23,
+        "detected": 23,
+        "recall": 1.0
+      },
+      "Shellcode": {
+        "n": 19,
+        "detected": 19,
+        "recall": 1.0
+      },
+      "Worms": {
+        "n": 2,
+        "detected": 2,
+        "recall": 1.0
+      }
+    }
+  },
+  "timing_demo": {
+    "inference": {
+      "n": 4990,
+      "p50_ms": 0.24269998539239168,
+      "p95_ms": 0.5682300194166602,
+      "p99_ms": 0.8219630015082646,
+      "mean_ms": 0.31826032077980404
+    },
+    "end_to_end": {
+      "n": 5000,
+      "p50_ms": 0.262100002146326,
+      "p95_ms": 0.663814990548417,
+      "p99_ms": 0.9613680146867424,
+      "mean_ms": 0.3610471402236726
+    },
+    "note": "indicative single-record timings of the demo run; the formal benchmark is Stage 4"
+  }
+}

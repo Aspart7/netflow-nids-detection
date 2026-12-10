@@ -1,0 +1,49 @@
+{
+  "hardware": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "machine": "AMD64",
+    "os": "Windows-10-10.0.19045-SP0",
+    "logical_cpus": 8,
+    "physical_cores": 4,
+    "ram_total_gb": 7.8,
+    "ram_available_gb_at_start": 1.0,
+    "cpu_max_mhz": 3110.0,
+    "on_battery": false
+  },
+  "runs": [
+    {
+      "model": "lr",
+      "model_version": "NF-UNSW-NB15-v2-lr-fpr0.05vw-seed42",
+      "n_records": 5000,
+      "repeats": 3,
+      "inference_mean_ms": 0.015545933333333335,
+      "inference_p50_ms": 0.0144,
+      "inference_p95_ms": 0.0187,
+      "inference_p99_ms": 0.0326,
+      "inference_batch_rps": 911942.8029473991,
+      "e2e_mean_ms": 0.032607625,
+      "e2e_p50_ms": 0.029199,
+      "e2e_p95_ms": 0.0428,
+      "e2e_p99_ms": 0.09150401000000011,
+      "throughput_rps": 30313.55737477318,
+      "alerts_match_offline": true
+    },
+    {
+      "model": "rf",
+      "model_version": "NF-UNSW-NB15-v2-rf-fpr0.05vw-seed42",
+      "n_records": 5000,
+      "repeats": 3,
+      "inference_mean_ms": 0.3230278466666667,
+      "inference_p50_ms": 0.24714999999999998,
+      "inference_p95_ms": 0.6151049999999999,
+      "inference_p99_ms": 0.9261,
+      "inference_batch_rps": 14636.693840176671,
+      "e2e_mean_ms": 0.37783934613333336,
+      "e2e_p50_ms": 0.28035,
+      "e2e_p95_ms": 0.72320405,
+      "e2e_p99_ms": 1.0597130000000003,
+      "throughput_rps": 2679.6431422760274,
+      "alerts_match_offline": true
+    }
+  ]
+}

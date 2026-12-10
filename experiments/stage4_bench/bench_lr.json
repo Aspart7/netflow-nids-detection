@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "stage": "stage4_bench",
+    "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+    "code_build": {
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "dirty": false,
+      "source": "local"
+    },
+    "seed": null,
+    "timestamp": "2026-12-03T14:24:09+00:00",
+    "env": {
+      "platform": "local",
+      "python": "3.15.0",
+      "os": "Windows-10-10.0.19045-SP0",
+      "cpu_count": 8,
+      "ram_gb": 7.8,
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "sklearn": "1.9.1",
+        "joblib": "1.6.0"
+      }
+    },
+    "replay": "NF-UNSW-NB15-v2__test_replay.parquet",
+    "process": "single Python process, one record at a time"
+  },
+  "hardware": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "machine": "AMD64",
+    "os": "Windows-10-10.0.19045-SP0",
+    "logical_cpus": 8,
+    "physical_cores": 4,
+    "ram_total_gb": 7.8,
+    "ram_available_gb_at_start": 1.0,
+    "cpu_max_mhz": 3110.0,
+    "on_battery": false
+  },
+  "bundle": {
+    "dir": "NF-UNSW-NB15-v2__lr",
+    "model_version": "NF-UNSW-NB15-v2-lr-fpr0.05vw-seed42",
+    "model_kind": "lr",
+    "threshold": 0.9983979538492183,
+    "target_fpr": 0.05,
+    "schema_hash": "d070076af60d",
+    "n_features": 32,
+    "scoring": "portable.npz (numpy)",
+    "info": {
+      "dataset_src": "NF-UNSW-NB15-v2",
+      "git_commit": "1e7c44860107ffcd3fce4a6320924944af5b300b",
+      "train_n": 64189,
+      "threshold_weighting": "volume",
+      "val_recall": 0.04859132636910415,
+      "val_fpr": 0.0002564377067995827
+    }
+  },
+  "n_records": 5000,
+  "repeats": 3,
+  "warmup_records": 200,
+  "inference_single_record": {
+    "n": 15000,
+    "mean_ms": 0.015545933333333335,
+    "p50_ms": 0.0144,
+    "p95_ms": 0.0187,
+    "p99_ms": 0.0326,
+    "p99_9_ms": 0.08290090000000182,
+    "max_ms": 0.1406,
+    "min_ms": 0.0138
+  },
+  "inference_batch": {
+    "batch_size": 5000,
+    "seconds_per_repeat": [
+      0.0066136,
+      0.0044677,
+      0.0054828
+    ],
+    "records_per_sec_median": 911942.8029473991,
+    "per_record_us_median": 1.09656
+  },
+  "end_to_end_per_record": {
+    "n": 15000,
+    "mean_ms": 0.032607625,
+    "p50_ms": 0.029199,
+    "p95_ms": 0.0428,
+    "p99_ms": 0.09150401000000011,
+    "p99_9_ms": 0.2626011010000043,
+    "max_ms": 0.988899,
+    "min_ms": 0.028199
+  },
+  "throughput_streaming": {
+    "records_per_sec_per_repeat": [
+      29942.880960280167,
+      30313.55737477318,
+      30627.514901817376
+    ],
+    "records_per_sec_median": 30313.55737477318,
+    "includes": "validation + scoring + threshold + JSONL alert write (flush per line)"
+  },
+  "consistency": {
+    "alerts_per_repeat": [
+      48,
+      48,
+      48
+    ],
+    "offline_batch_alerts": 48,
+    "alert_rate": 0.0096,
+    "match": true
+  },
+  "limitations": [
+    "replay = unique held-out test vectors: alert rate differs from live traffic",
+    "JSONL is flushed per line without fsync (OS buffer, not disk durability)",
+    "gc disabled inside timed loops; tails (p99) may be optimistic",
+    "single process, no CPU pinning; laptop power management not controlled",
+    "record parsing (parquet -> dict) is not timed; end_to_end is measured inside Detector.process, throughput by wall clock around the whole loop"
+  ]
+}
